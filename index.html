@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wharf · 让你找到同频的游戏玩家</title>
+  <meta name="description" content="5分钟，找到合拍队友。">
+  <style>
+    :root { --w: 1100px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+           background:#0b0f17; color:#e6e9ef; }
+    a { color:inherit; text-decoration:none; }
+    .nav { position:sticky; top:0; background:rgba(11,15,23,.7); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid #1c2230; }
+    .container { max-width: var(--w); margin:0 auto; padding:0 20px; }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .logo { font-weight:800; letter-spacing:.5px; }
+    .nav a { margin-left:18px; opacity:.9; }
+    .hero { padding:72px 0 40px; background: radial-gradient(1000px 400px at 20% 0%, #182036 0%, transparent 60%); }
+    .hero-inner { display:grid; grid-template-columns: 1.2fr .8fr; gap:32px; align-items:center; }
+    h1 { font-size:40px; margin:0 0 12px; }
+    p { color:#b7c0d1; line-height:1.6; }
+    .btn { display:inline-block; padding:12px 18px; border-radius:10px; background:#3b82f6; font-weight:600; margin-top:10px; }
+    .card { background:#0f1524; border:1px solid #1e2a44; border-radius:14px; overflow:hidden; }
+    .card-header { padding:12px 14px; background:#15203a; font-weight:600; border-bottom:1px solid #1e2a44; }
+    .card-body { padding:16px; }
+    .features { padding:36px 0; border-top:1px solid #162236; }
+    .grid-3 { display:grid; grid-template-columns: repeat(3,1fr); gap:20px; }
+    .feature { background:#0f1524; border:1px solid #1e2a44; border-radius:12px; padding:16px; }
+    .lfg { padding:40px 0 80px; }
+    .form { display:grid; gap:12px; }
+    .row { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; }
+    label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:#c8d2e4; }
+    input, select, textarea { padding:10px; border-radius:10px; border:1px solid #27324a; background:#0e1423; color:#e6e9ef; }
+    .submit { width:100%; padding:12px; border-radius:10px; border:0; background:#22c55e; color:#07120a; font-weight:800; }
+    .list { margin-top:16px; display:grid; gap:12px; }
+    @media (max-width: 860px){
+      .hero-inner{ grid-template-columns:1fr; }
+      .grid-3{ grid-template-columns:1fr; }
+      .row{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo">Wharf</div>
+      <nav>
+        <a href="#features">功能</a>
+        <a href="#lfg">开始匹配</a>
+        <a href="#how">怎么用</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>终于等到你，我的好伙计</h1>
+        <p>发布一张「卡片」，按游戏、地区、段位、语音、时段智能匹配——今晚就开黑。</p>
+        <a class="btn" href="#lfg">马上试试</a>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-header">示例 · 今晚上分</div>
+          <div class="card-body">
+            <p><strong>PUBG</strong> · FPP 排位</p>
+            <p>K/D &gt; 1.5 · 可语音 · 英区</p>
+            <p>时间：21:00 – 23:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container grid-3">
+      <div class="feature"><h3>快速发布</h3><p>一键生成「招募卡片」，清晰易见。</p></div>
+      <div class="feature"><h3>智能匹配</h3><p>按模式、段位差、时间重合、语音偏好排序。</p></div>
+      <div class="feature"><h3>轻量沟通</h3><p>站内私信起步，支持跳转 Discord。</p></div>
+    </div>
+  </section>
+
+  <section id="lfg" class="lfg">
+    <div class="container">
+      <h2>发布招募 / 寻找队友</h2>
+      <form id="lfgForm" class="form">
+        <div class="row">
+         <label>游戏
+  <select id="gameSelect" name="game" required>
+    <option value="">--请选择游戏--</option>
+    <option value="LOL">英雄联盟</option>
+    <option value="PUBG">PUBG</option>
+    <option value="Valorant">Valorant</option>
+  </select>
+</label>
+
+<label>模式
+  <select id="modeSelect" name="mode" required>
+    <option value="">--请先选择游戏--</option>
+  </select>
+</label>
+
+        </div>
+        <div class="row">
+         <label>地区 / 区服
+  <select id="regionSelect" name="region" required>
+    <option value="">--请先选择游戏--</option>
+  </select>
+</label>
+
+          <label>语音
+            <select name="voice" required>
+              <option value="yes">可语音</option>
+              <option value="discord_only">仅 Discord</option>
+              <option value="no">不语音</option>
+            </select>
+          </label>
+        </div>
+        <label>时间（例如 21:00–23:00）
+          <input name="time" placeholder="今晚 21:00–23:00" required>
+        </label>
+        <label>补充说明
+          <textarea name="note" rows="3" placeholder="K/D>1.5，FPP，上分严肃，不嘴硬~"></textarea>
+        </label>
+        <button class="submit" type="submit">发布到下方列表（本地 Demo）</button>
+      </form>
+
+      <div id="list" class="list"></div>
+    </div>
+  </section>
+
+  <section id="how" class="features">
+    <div class="container">
+      <h3>怎么用</h3>
+      <p>填表 → 点击发布 → 你的卡片会出现在下方（仅在你本地浏览器保存，演示用）。</p>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('lfgForm');
+    const list = document.getElementById('list');
+    const key = 'lfg_demo_cards_v1';
+
+    function render(){
+      list.innerHTML = '';
+      const items = JSON.parse(localStorage.getItem(key) || '[]');
+      items.forEach((it, idx) => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="card-header">${it.game} · ${it.mode}</div>
+          <div class="card-body">
+            <p><strong>地区</strong>：${it.region}　<strong>语音</strong>：${it.voice}</p>
+            <p><strong>时间</strong>：${it.time}</p>
+            <p>${it.note ? it.note.replace(/</g,'&lt;') : ''}</p>
+            <button data-idx="${idx}" style="margin-top:8px;padding:8px 10px;border:0;border-radius:8px;background:#334155;color:#e6e9ef">删除</button>
+          </div>`;
+        list.appendChild(el);
+      });
+    }
+    render();
+
+    list.addEventListener('click', e=>{
+      if(e.target.tagName==='BUTTON'){
+        const idx = +e.target.dataset.idx;
+        const items = JSON.parse(localStorage.getItem(key) || '[]');
+        items.splice(idx,1);
+        localStorage.setItem(key, JSON.stringify(items));
+        render();
+      }
+    });
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      const items = JSON.parse(localStorage.getItem(key) || '[]');
+      items.unshift(data);
+      localStorage.setItem(key, JSON.stringify(items));
+      form.reset();
+      render();
+      location.hash = '#lfg';
+    });
+ // 游戏对应的模式
+const gameModes = {
+  "LOL": ["排位", "匹配", "大乱斗", "云顶之弈"],
+  "PUBG": ["排位 · FPP", "排位 · TPP", "娱乐模式"],
+  "Valorant": ["排位", "非排位", "自定义房间"]
+};
+
+const gameSelect = document.getElementById("gameSelect");
+const modeSelect = document.getElementById("modeSelect");
+
+// 当选择游戏时，更新模式选项
+gameSelect.addEventListener("change", () => {
+  const game = gameSelect.value;
+  modeSelect.innerHTML = ""; // 清空旧选项
+
+  if (game && gameModes[game]) {
+    gameModes[game].forEach(mode => {
+      const opt = document.createElement("option");
+      opt.value = mode;
+      opt.textContent = mode;
+      modeSelect.appendChild(opt);
+    });
+  } else {
+    const opt = document.createElement("option");
+    opt.textContent = "--请先选择游戏--";
+    modeSelect.appendChild(opt);
+  }
+});
+// 游戏对应的区服
+const gameRegions = {
+  "LOL": ["国服", "韩服", "日服", "欧服", "北美服"],
+  "PUBG": ["亚洲服（AS）", "欧洲服（EU）", "北美服（NA）", "南美服（SA）", "东南亚服（SEA）"],
+  "Valorant": ["亚太（APAC）", "欧洲中东非（EMEA）", "北美（NA）", "拉美（LATAM）"]
+};
+
+const regionSelect = document.getElementById("regionSelect");
+
+// 更新地区函数
+function fillOptions(selectEl, arr, placeholder){
+  selectEl.innerHTML = "";
+  if (!arr || arr.length === 0) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = placeholder || "--暂无选项--";
+    selectEl.appendChild(opt);
+    return;
+  }
+  arr.forEach(txt => {
+    const opt = document.createElement("option");
+    opt.value = txt;
+    opt.textContent = txt;
+    selectEl.appendChild(opt);
+  });
+}
+
+// 修改 gameSelect 的事件监听 → 同时刷新模式和区服
+gameSelect.addEventListener("change", () => {
+  const game = gameSelect.value;
+  // 模式
+  modeSelect.innerHTML = "";
+  if (gameModes[game]) {
+    gameModes[game].forEach(mode => {
+      const opt = document.createElement("option");
+      opt.value = mode;
+      opt.textContent = mode;
+      modeSelect.appendChild(opt);
+    });
+  } else {
+    const opt = document.createElement("option");
+    opt.textContent = "--请先选择游戏--";
+    modeSelect.appendChild(opt);
+  }
+  // 区服
+  fillOptions(regionSelect, gameRegions[game], "--请先选择游戏--");
+});
+ </script>
+</body>
+</html>
